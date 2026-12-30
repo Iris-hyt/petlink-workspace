@@ -16,8 +16,7 @@ jobs:
         run: |
           unzip -o petlink-source-small-v2.zip -d .
           rm petlink-source-small-v2.zip
-          rm -rf .github/workflows/publish-source.yml
-          rm .github/workflows/publish.yml
+          rm -rf .github
       - name: Commit source files
         run: |
           git config user.name "github-actions[bot]"
