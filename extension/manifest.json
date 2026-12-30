@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "宠链采集助手",
+  "description": "把抖音或小红书当前页面中正常可见的宠物达人信息，采集到本机宠链工作台。",
+  "version": "1.2.1",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/search/*"],
+      "js": ["runner.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "采集到宠链",
+    "default_popup": "popup.html"
+  }
+}

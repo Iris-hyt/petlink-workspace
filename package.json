@@ -1,0 +1,15 @@
+{
+  "name": "petlink-workspace",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "本地优先的宠物达人建联与报表工作台",
+  "scripts": {
+    "start": "node src/server.mjs --open",
+    "serve": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

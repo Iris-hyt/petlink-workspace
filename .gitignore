@@ -1,0 +1,14 @@
+# Local business data and credentials must never be committed.
+data/*
+!data/.gitkeep
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>宠链 · 宠物达人建联工作台</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M11 23c-1-7 3-12 9-12s10 5 9 12c-1 5-4 7-9 7s-8-2-9-7Z"/><circle cx="8" cy="14" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="32" cy="14" r="4"/></svg>
+        </div>
+        <div><strong>宠链</strong><span>PetLink</span></div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <p class="nav-label">线索库</p>
+        <button class="nav-item active" data-view="creators"><span class="nav-icon">宠</span><span>宠物博主</span><b id="nav-creators"></b></button>
+        <button class="nav-item" data-view="leaders"><span class="nav-icon">团</span><span>开团团长</span><b id="nav-leaders"></b></button>
+        <button class="nav-item" data-view="scouts"><span class="nav-icon">镜</span><span>高质感素人</span><b id="nav-scouts"></b></button>
+        <p class="nav-label">工作台</p>
+        <button class="nav-item" data-view="import"><span class="nav-icon">⇧</span><span>导入数据</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span><span>导出报表</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="local-state"><i></i><div><strong>仅存本机</strong><span>数据不会上传到云端</span></div></div>
+        <button class="sidebar-help" id="open-install">安装浏览器采集助手 <span>↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="page-heading">
+          <p id="page-eyebrow">PETLINK WORKSPACE</p>
+          <h1 id="page-title">建联总览</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search">
+            <span>⌕</span>
+            <input id="global-search" type="search" placeholder="搜索昵称、标签或账号" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" id="add-candidate"><span>＋</span> 新建线索</button>
+        </div>
+      </header>
+      <div id="demo-banner" class="demo-banner" hidden></div>
+      <section id="app-view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="editor-dialog" class="dialog dialog-wide">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-head">
+        <div><p class="eyebrow">LEAD PROFILE</p><h2 id="editor-title">新建线索</h2></div>
+        <button type="button" class="icon-btn" data-close="editor-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="editor-grid">
+        <label class="field span-2"><span>昵称 / 名称 *</span><input name="name" required maxlength="80" placeholder="例如：奶油柯基日记"></label>
+        <label class="field"><span>线索类型</span><select name="track"><option value="creator">宠物博主 · 小型犬 / 猫咪</option><option value="leader">宠物饰品开团团长</option><option value="scout">高质感生活素人</option></select></label>
+        <label class="field"><span>所在平台</span><select name="platform"><option value="douyin">抖音</option><option value="xiaohongshu">小红书</option><option value="other">其他</option></select></label>
+        <label class="field span-2"><span data-profile-label>抖音主页链接 *</span><input name="profile_url" type="url" placeholder="https://www.douyin.com/user/..."></label>
+
+        <div class="form-section span-2" data-editor-track="creator"><span>宠物博主核心要求</span><i></i></div>
+        <fieldset class="choice-field span-2" data-editor-track="creator"><legend>宠物方向</legend><label><input type="checkbox" name="pet_direction" value="小型犬"> 小型犬</label><label><input type="checkbox" name="pet_direction" value="猫咪"> 猫咪</label></fieldset>
+        <label class="field" data-editor-track="creator"><span>账号类型</span><select name="account_type"><option value="unknown">尚未确认</option><option value="live">直播</option><option value="affiliate">挂车 / 商品橱窗</option><option value="live_and_affiliate">直播 + 挂车</option></select></label>
+        <div class="span-2" data-editor-track="creator"></div>
+        <label class="field" data-editor-track="creator"><span>蝉妈妈销售额（元）</span><input name="sales_amount" type="number" min="0" step="0.01" placeholder="0"></label>
+        <label class="field" data-editor-track="creator"><span>蝉妈妈带货等级</span><input name="sales_level" maxlength="50" placeholder="例如：Lv.4"></label>
+
+        <div class="form-section span-2" data-editor-track="leader"><span>开团团长核心要求</span><i></i></div>
+        <fieldset class="choice-field span-2" data-editor-track="leader"><legend>开团方向</legend><label><input type="checkbox" name="leader_direction" value="开团"> 宠物开团</label><label><input type="checkbox" name="leader_direction" value="宠物饰品"> 宠物饰品</label><label><input type="checkbox" name="leader_direction" value="宠物项圈"> 宠物项圈</label><label><input type="checkbox" name="leader_direction" value="宠物用品"> 宠物用品</label></fieldset>
+
+        <div class="form-section span-2" data-editor-track="scout"><span>高质感素人核心要求</span><i></i></div>
+        <fieldset class="choice-field span-2" data-editor-track="scout"><legend>内容特征</legend><label><input type="checkbox" name="scout_feature" value="高级生活场景"> 高级生活场景</label><label><input type="checkbox" name="scout_feature" value="人物出镜"> 美女 / 人物出镜</label><label><input type="checkbox" name="scout_feature" value="爆款视频"> 爆款视频</label><label><input type="checkbox" name="scout_feature" value="宠物饰品"> 宠物饰品露出</label></fieldset>
+        <label class="field span-2" data-editor-track="scout"><span>爆款视频链接</span><input name="viral_url" type="url" placeholder="https://www.douyin.com/video/..."></label>
+        <label class="field" data-editor-track="scout"><span>播放量 / 互动量</span><input name="viral_views" type="number" min="0" step="1" placeholder="0"></label>
+        <label class="field" data-editor-track="scout"><span>点赞数</span><input name="viral_likes" type="number" min="0" step="1" placeholder="0"></label>
+
+        <div class="form-section span-2"><span>联系方式</span><i></i></div>
+        <label class="field"><span>微信号</span><input name="wechat_id" maxlength="80" placeholder="只填写已在授权范围内正常看到的信息"></label>
+        <label class="field checkbox-field"><input name="contact_authorized" type="checkbox"><span><b>已确认授权使用</b><small>只在平台授权范围内查看并用于本次业务联系</small></span></label>
+        <label class="field span-2"><span>备注</span><textarea name="notes" rows="3" maxlength="5000" placeholder="记录建联情况、合作意向或其他需要提醒自己的信息"></textarea></label>
+        <label class="field checkbox-field span-2"><input name="contacted" type="checkbox"><span><b>已建联</b><small>由你确认后手动勾选，系统不会根据导入表格自动判断</small></span></label>
+      </div>
+      <div class="dialog-actions">
+        <span class="privacy-note">联系方式仅保存在这台电脑</span>
+        <button type="button" class="btn btn-ghost" data-close="editor-dialog">取消</button>
+        <button type="submit" class="btn btn-primary" id="save-candidate">保存线索</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="dialog detail-dialog">
+    <div id="detail-content"></div>
+  </dialog>
+
+  <dialog id="install-dialog" class="dialog guide-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">BROWSER CAPTURE</p><h2>安装浏览器采集助手</h2></div>
+      <button type="button" class="icon-btn" data-close="install-dialog" aria-label="关闭">×</button>
+    </div>
+    <div class="guide-content">
+      <p class="lead">当你在抖音或小红书正常浏览主页、视频、抖店或团长主页时，一键把当前页面可见信息送入工作台。助手不会代你登录、绕过权限或自动点击查看联系方式。</p>
+      <ol class="steps">
+        <li><b>打开扩展管理页</b><span>Chrome 地址栏输入 <code>chrome://extensions</code>；Edge 输入 <code>edge://extensions</code>。</span></li>
+        <li><b>开启“开发者模式”</b><span>打开页面右上角的开发者模式开关。</span></li>
+        <li><b>加载宠链助手</b><span>点击“加载已解压的扩展程序”，选择工作目录中的 <code id="extension-path">extension</code> 文件夹。</span></li>
+        <li><b>固定到工具栏并开始采集</b><span>进入目标主页后点击宠链图标，选择线索类型。只有勾选授权确认后，助手才会提交你已正常展开的微信号。</span></li>
+      </ol>
+      <div class="guide-tip"><b>蝉妈妈怎么处理？</b><span>在蝉妈妈导出达人列表为 XLSX 或 CSV，回到“导入与采集”上传。宠链会按平台账号 ID 或主页链接合并销售数据，不覆盖你的微信和跟进状态。</span></div>
+    </div>
+    <div class="dialog-actions"><button type="button" class="btn btn-primary" data-close="install-dialog">我知道了</button></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

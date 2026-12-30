@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠链采集助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand-icon"><svg viewBox="0 0 40 40"><path d="M11 23c-1-7 3-12 9-12s10 5 9 12c-1 5-4 7-9 7s-8-2-9-7Z"/><circle cx="8" cy="14" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="32" cy="14" r="4"/></svg></div>
+    <div><strong>宠链采集助手</strong><span>PetLink · 仅存本机</span></div>
+  </header>
+  <main>
+    <div class="page-state"><i id="state-dot"></i><span id="page-label">正在读取当前页面…</span></div>
+    <label><span>这条线索属于</span><select id="track"><option value="creator">宠物博主 · 小型犬 / 猫咪</option><option value="leader">宠物饰品开团团长</option><option value="scout">高质感生活素人</option></select></label>
+    <label><span>平台</span><select id="platform"><option value="auto">自动识别</option><option value="douyin">抖音</option><option value="xiaohongshu">小红书</option></select></label>
+    <label class="consent"><input id="authorized" type="checkbox"><span><b>已确认授权使用联系方式</b><small>仅在你已正常展开页面、且有权用于业务联系时勾选。未勾选时，助手不会把疑似微信号发到工作台。</small></span></label>
+    <button id="capture">采集当前页面</button>
+    <div id="message" hidden></div>
+    <p class="tip">助手只读取当前页面中已经显示的文字，不自动搜索、登录、点击“小眼睛”或绕过任何验证。</p>
+  </main>
+  <footer>采集后可回到工作台补充蝉妈妈数据与跟进记录</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
