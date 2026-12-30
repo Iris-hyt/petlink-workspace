@@ -9,7 +9,7 @@ if errorlevel 1 (
 )
 title 宠链工作台
 echo 正在启动宠链工作台，请稍候...
-node server.mjs --open
+node src\server.mjs --open
 if errorlevel 1 (
   echo.
   echo 启动失败，请查看上面的错误信息。
